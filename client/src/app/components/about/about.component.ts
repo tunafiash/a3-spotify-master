@@ -12,12 +12,13 @@ export class AboutComponent implements OnInit {
   profile_pic:string = "assets/unknown.jpg";
   profile_link:string = null;
 
-  //TODO: inject the Spotify service
+  // injects the Spotify service
   constructor(private spotifyService: SpotifyService) { }
 
   ngOnInit() {
   }
 
+  // Func that retrieves user profile information
   getAboutMeInfo() {
     console.log('button clicked');
     this.spotifyService.aboutMe().then((profile) => {
@@ -27,6 +28,4 @@ export class AboutComponent implements OnInit {
       this.profile_link = profile.spotifyProfile;
     });
   }
-   /*TODO: create a function which gets the "about me" information from Spotify when the button in the view is clicked.
-  In that function, update the name, profile_pic, and profile_link fields */
 }

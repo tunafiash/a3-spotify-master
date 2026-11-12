@@ -1,29 +1,25 @@
 @if(artist) {
 	<div class="row">
 		<div class="col-xl-4 col-12">
-			<!--TODO: populate with artist name-->
 			<h1>{{artist.name}}</h1>
-			<!--TODO: populate with artist image URL-->
 			<img id="artistImg" style="max-width: 100%;" [src]="artist.imageURL">
 			<p>
-				<!--TODO: link to artist page on spotify, display artist name-->
+				<!--link to artist page on spotify; displays artist name-->
 				<a class="btn btn-light" role="button" target="_blank" [href]="artist.link">Open {{artist.name}} on Spotify</a>
 			</p>
 		</div>
 		<div class="col-xl-4 col-12">
 			<h3>Popularity</h3>
-			<!--TODO: display the number of followers, formatted with commas for thousands/millions-->
+			<!-- number of followers -->
 			<p>{{artist.followers | number}} followers</p>
 			<app-thermometer [popularity]="artist.popularity"></app-thermometer>
-			<!--TODO: display artist name-->
 			<h3>{{artist.name}}'s Albums</h3>
-			<!--TODO: Display a carousel component for the artist's albums. Bind carousel's resources and give it a static carouselId.-->
+			<!-- carousel component for the artist's albums -->
 			<app-carousel [resources]="albums" carouselId="artistAlbumsCarousel"></app-carousel>
 		</div>
 		<div class="col-xl-4 col-12">
-			<!--TODO: display artist name-->
 			<h3>{{artist.name}}'s' Top Tracks</h3>
-			<!--TODO: display the artist's top tracks-->
+			<!-- artist's top tracks -->
 			<app-track-list [tracks]="topTracks" [hideArtist]="false"></app-track-list>
 		</div>
 	</div>
