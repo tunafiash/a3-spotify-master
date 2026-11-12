@@ -18,7 +18,7 @@ export class SpotifyService {
   private sendRequestToExpress(endpoint:string):Promise<any> {
     //TODO: use the injected http Service to make a get request to the Express endpoint and return the response.
     //Specifically, update the URI according to the base URL for express and the endpoint.
-    var uri:string = "";
+    var uri:string = this.expressBaseUrl + endpoint;
 
     //firstValueFrom generates a Promise for whatever is returned first from the GET request.
     //You shouldn't need to update this part.
@@ -41,37 +41,67 @@ export class SpotifyService {
     //Make sure you're encoding the resource with encodeURIComponent().
     //Depending on the category (artist, track, album), return an array of that type of data.
     //JavaScript's "map" function might be useful for this, but there are other ways of building the array.
-    return null as any;
+
+    var encodedResource = encodeURIComponent(resource);
+    return this.sendRequestToExpress('/search/' + category + '/' + encodedResource).then((data) => {
+
+      if (category == "artist") {
+        return data.artists.items.map((item: any) => new ArtistData(item));
+      }
+
+      else if (category == "track") {
+        return data.tracks.items.map((item: any) => new TrackData(item));
+      }
+
+      else if (category == "album") {
+        return data.albums.items.map((item: any) => new AlbumData(item));
+      }
+
+      return [];
+    });
   }
 
   getArtist(artistId:string):Promise<ArtistData> {
     //TODO: use the artist endpoint to make a request to express.
     //Again, you may need to encode the artistId.
-    return null as any;
+    var encodedArtist = encodeURIComponent(artistId);
+    return this.sendRequestToExpress('/artist/' + encodedArtist).then((data) => {
+      return new ArtistData(data);
+    });
   }
 
   getTopTracksForArtist(artistId:string):Promise<TrackData[]> {
     //TODO: use the top tracks endpoint to make a request to express.
-    return null as any;
+    return this.sendRequestToExpress('/artist-top-tracks/' + artistId).then((data) => {
+      return data.tracks.map((item: any) => new TrackData(item));
+    });
   }
 
   getAlbumsForArtist(artistId:string):Promise<AlbumData[]> {
     //TODO: use the albums for an artist endpoint to make a request to express.
-    return null as any;
+    return this.sendRequestToExpress('/artist-albums/' + artistId).then((data) => {
+      return data.items.map((item: any) => new AlbumData(item));
+    });
   }
 
   getAlbum(albumId:string):Promise<AlbumData> {
     //TODO: use the album endpoint to make a request to express.
-    return null as any;
+    return this.sendRequestToExpress('/album/' + albumId).then((data) => {
+      return new AlbumData(data);
+    });
   }
 
   getTracksForAlbum(albumId:string):Promise<TrackData[]> {
     //TODO: use the tracks for album endpoint to make a request to express.
-    return null as any;
+    return this.sendRequestToExpress('/album-tracks/' + albumId).then((data) => {
+      return data.items.map((item: any) => new TrackData(item));
+    });
   }
 
   getTrack(trackId:string):Promise<TrackData> {
     //TODO: use the track endpoint to make a request to express.
-    return null as any;
+    return this.sendRequestToExpress('/track/' + trackId).then((data) => {
+      return new TrackData(data);
+    });
   }
 }

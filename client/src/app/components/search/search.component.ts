@@ -24,7 +24,12 @@ export class SearchComponent implements OnInit {
   }
 
   search() {
+    // console.log('search success', this.searchCategory, this.searchString);
     //TODO: call search function in spotifyService and parse response
+    this.spotifyService.searchFor(this.searchCategory, this.searchString).then((results) => {
+      // console.log('results', results);
+      this.resources = results;
+    });
   }
 
 }
